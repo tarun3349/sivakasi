@@ -8,7 +8,7 @@ require_once __DIR__ . '/../includes/auth.php';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><?= e(APP_NAME) ?></title>
-  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="<?= e(base_url('assets/css/theme.css')) ?>" />
 </head>
 <body>
   <div class="bubbles"></div>
@@ -16,18 +16,18 @@ require_once __DIR__ . '/../includes/auth.php';
     <div class="inner container">
       <div class="brand">KTS Crackers</div>
       <nav>
-        <a href="/public/index.php">Home</a>
-        <a href="/public/catalog.php">Products</a>
-        <a href="/public/cart.php">Cart</a>
+        <a href="<?= e(base_url('public/index.php')) ?>">Home</a>
+        <a href="<?= e(base_url('public/catalog.php')) ?>">Products</a>
+        <a href="<?= e(base_url('public/cart.php')) ?>">Cart</a>
         <?php if (is_logged_in()): $u = current_user(); ?>
           <?php if (is_admin()): ?>
-            <a href="/admin/index.php">Admin</a>
+            <a href="<?= e(base_url('admin/index.php')) ?>">Admin</a>
           <?php endif; ?>
-          <a href="/public/orders.php">My Orders</a>
-          <a href="/public/logout.php">Logout</a>
+          <a href="<?= e(base_url('public/orders.php')) ?>">My Orders</a>
+          <a href="<?= e(base_url('public/logout.php')) ?>">Logout</a>
         <?php else: ?>
-          <a href="/public/login.php">Login</a>
-          <a href="/public/register.php">Register</a>
+          <a href="<?= e(base_url('public/login.php')) ?>">Login</a>
+          <a href="<?= e(base_url('public/register.php')) ?>">Register</a>
         <?php endif; ?>
       </nav>
     </div>
@@ -40,6 +40,6 @@ require_once __DIR__ . '/../includes/auth.php';
   <footer class="footer">
     <div class="container">© <?= date('Y') ?> KTS Crackers • Salem • WhatsApp <?= e(ADMIN_WHATSAPP_DISPLAY) ?></div>
   </footer>
-  <script src="/assets/js/app.js"></script>
+  <script src="<?= e(base_url('assets/js/app.js')) ?>"></script>
 </body>
 </html>

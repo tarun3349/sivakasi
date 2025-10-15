@@ -3,7 +3,30 @@ require_once __DIR__ . '/config.php';
 
 function e(string $value): string { return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 
-function redirect(string $url): void { header('Location: ' . $url); exit; }
+function base_url(string $path = ''): string {
+    $base = rtrim((string)BASE_URL, '/');
+    $path = ltrim($path, '/');
+    if ($base === '') { $base = ''; }
+    if ($base === '' || $base === '/') { return '/' . $path; }
+    return $base . '/' . $path;
+}
+
+function redirect(string $url): void {
+    // Absolute URLs go as-is
+    if (preg_match('~^https?://~i', $url)) {
+        header('Location: ' . $url);
+        exit;
+    }
+    // Prevent double-prefix if already starts with BASE_URL
+    $basePrefix = rtrim((string)BASE_URL, '/') . '/';
+    if ($basePrefix === '//') { $basePrefix = '/'; }
+    $normalized = $url;
+    if (!str_starts_with($normalized, $basePrefix)) {
+        $normalized = base_url($normalized);
+    }
+    header('Location: ' . $normalized);
+    exit;
+}
 
 function flash(string $key, ?string $message = null): ?string {
     if (session_status() !== PHP_SESSION_ACTIVE) { session_start(); }

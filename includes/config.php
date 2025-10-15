@@ -2,7 +2,8 @@
 // KTS Crackers - Global configuration
 
 define('APP_NAME', 'KTS Crackers');
-define('BASE_URL', '/'); // Adjust if deploying under subpath
+// Adjust BASE_URL if deploying under subfolder, e.g., '/kts_crackers'
+define('BASE_URL', '/');
 
 define('DB_HOST', 'localhost');
 define('DB_PORT', 3306);
